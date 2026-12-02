@@ -283,6 +283,67 @@
   }
   .contact-btn:hover { background: var(--grad-blue-hover); }
 
+  /* Contact form */
+  .contact form {
+    max-width: 560px;
+    margin: 2.2rem auto 0;
+    display: grid;
+    gap: 0.9rem;
+    text-align: left;
+  }
+  .contact form input[type="text"],
+  .contact form input[type="email"],
+  .contact form textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid #b9c9e4;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 300;
+    color: var(--ink);
+    background: #fff;
+  }
+  .contact form input:focus,
+  .contact form textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(61,95,168,0.15);
+  }
+  .contact form textarea { resize: vertical; min-height: 130px; }
+  .human-check {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: #fff;
+    border: 1px solid var(--blue-pale);
+    border-radius: 6px;
+    padding: 0.8rem 1rem;
+    font-size: 0.98rem;
+  }
+  .human-check label { color: var(--ink); font-weight: 400; }
+  .human-check input {
+    width: 76px;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #b9c9e4;
+    border-radius: 6px;
+    font: inherit;
+  }
+  .form-btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    justify-self: center;
+    padding: 0.95rem 2.8rem;
+  }
+  .form-hint {
+    min-height: 1.2em;
+    font-size: 0.9rem;
+    color: #b3382c;
+    text-align: center;
+    margin: 0;
+  }
+  .form-hint.ok { color: #1F7A4D; }
+
   /* ---------- Footer ---------- */
   .footer {
     background: var(--navy);
@@ -447,10 +508,54 @@
   <section class="contact" id="contact">
     <div class="inner">
       <h2>Let's talk</h2>
-      <p>Have a question, or curious about working together? We'd love to hear from you.</p>
-      <a class="contact-btn" href="https://www.linkedin.com/in/sermin-erden-aa863a30/" target="_blank" rel="noopener">Get in touch</a>
+      <p>Have a question, or curious about working together? Send us a message — we'd love to hear from you.</p>
+      <form id="contact-form" action="#" method="POST">
+        <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
+        <input type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <textarea name="message" placeholder="Your message" required></textarea>
+        <div class="human-check">
+          <label for="human-input">Human check: <strong id="q1">?</strong> + <strong id="q2">?</strong> =</label>
+          <input type="number" id="human-input" inputmode="numeric" required>
+        </div>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_subject" value="New message from interculturaltrainers.com">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <button type="submit" class="contact-btn form-btn">Send message</button>
+        <p id="form-hint" class="form-hint" role="status"></p>
+      </form>
     </div>
   </section>
+
+  <script>
+  (function () {
+    var a = Math.floor(Math.random() * 8) + 1;
+    var b = Math.floor(Math.random() * 8) + 1;
+    document.getElementById('q1').textContent = a;
+    document.getElementById('q2').textContent = b;
+    var form = document.getElementById('contact-form');
+    var hint = document.getElementById('form-hint');
+    form.addEventListener('submit', function (e) {
+      if (form.getAttribute('action') === '#') {
+        e.preventDefault();
+        hint.className = 'form-hint';
+        hint.textContent = 'The message box is almost ready — it will be switched on very soon.';
+        return;
+      }
+      var answer = parseInt(document.getElementById('human-input').value, 10);
+      var honey = form.querySelector('input[name="_honey"]').value;
+      if (honey) {
+        e.preventDefault();
+        return;
+      }
+      if (answer !== a + b) {
+        e.preventDefault();
+        hint.className = 'form-hint';
+        hint.textContent = "That answer isn't quite right — please try again.";
+      }
+    });
+  })();
+  </script>
 
   <footer class="footer">
     <div class="social">
