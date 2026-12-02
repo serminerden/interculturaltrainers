@@ -79,6 +79,70 @@
     text-shadow: 0 1px 3px rgba(20,36,63,0.35);
   }
   .nav-links a:hover { color: var(--blue-pale); }
+  .has-drop { position: relative; }
+  .has-drop > a::after {
+    content: " ▾";
+    font-size: 0.8em;
+  }
+  .drop {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 240px;
+    list-style: none;
+    background: var(--blue-dark);
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 10px 26px rgba(13,21,34,0.3);
+    padding: 0.4rem 0;
+    z-index: 60;
+  }
+  .has-drop:hover .drop,
+  .has-drop:focus-within .drop { display: block; }
+  .drop li { padding: 0 !important; width: 100% !important; text-align: left !important; }
+  .drop a {
+    display: block;
+    padding: 0.55rem 1.2rem;
+    font-weight: 400 !important;
+    text-shadow: none;
+    white-space: nowrap;
+  }
+  .drop a::after { content: none; }
+  .drop a:hover { background: var(--blue); color: #fff; }
+
+  /* What We Do cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.2rem;
+    text-align: left;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--blue-pale);
+    border-radius: 8px;
+    padding: 1.5rem 1.4rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(20,36,63,0.1);
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    color: var(--blue);
+    font-size: 1.18rem;
+    margin-bottom: 0.5rem;
+    scroll-margin-top: 5rem;
+  }
+  .card p {
+    margin: 0;
+    max-width: none;
+    font-size: 0.98rem;
+  }
 
   /* ---------- Hero ---------- */
   .hero {
@@ -291,6 +355,18 @@
     .nav-links li { width: 100%; text-align: center; padding: 0.7rem 0; }
     .menu-toggle:checked ~ .nav-links { display: flex; }
     .hero { min-height: 74vh; }
+    .drop {
+      display: block;
+      position: static;
+      transform: none;
+      background: var(--blue-dark);
+      box-shadow: none;
+      border-radius: 0;
+      min-width: 0;
+      padding: 0;
+    }
+    .drop a { padding: 0.45rem 1rem; text-align: center; }
+    .has-drop > a { color: var(--blue-pale); }
   }
 </style>
 </head>
@@ -305,6 +381,17 @@
     <label class="menu-label" for="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></label>
     <ul class="nav-links">
       <li><a href="#home">Home</a></li>
+      <li class="has-drop">
+        <a href="#what-we-do">What We Do</a>
+        <ul class="drop">
+          <li><a href="#wwd-diversity">Cultural Diversity &amp; Inclusion</a></li>
+          <li><a href="#wwd-communication">Intercultural Communication</a></li>
+          <li><a href="#wwd-mobility">Global Mobility &amp; Relocation</a></li>
+          <li><a href="#wwd-business">International Business</a></li>
+          <li><a href="#wwd-education">Education &amp; Teaching</a></li>
+          <li><a href="#wwd-leadership">Leadership &amp; Teams</a></li>
+        </ul>
+      </li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -323,6 +410,38 @@
     <p>From six billion kilometres away, Earth is a single pale blue dot — no borders, no labels, just one home we all share.</p>
     <p><strong>Intercultural Trainers</strong> helps people, teams and organisations work across cultures with curiosity, respect and genuine connection — because understanding others begins with seeing the world from their side.</p>
     <span class="soon">Full site coming soon</span>
+  </section>
+
+  <section class="section" id="what-we-do">
+    <h2>What We Do</h2>
+    <div class="rule"></div>
+    <p>Training, workshops and consulting — each shaped around the people in the room.</p>
+    <div class="cards">
+      <div class="card" id="wwd-diversity">
+        <h3>Cultural Diversity &amp; Inclusion</h3>
+        <p>Building workplaces and communities where every culture feels at home.</p>
+      </div>
+      <div class="card" id="wwd-communication">
+        <h3>Intercultural Communication</h3>
+        <p>Practical skills for talking, listening and connecting across languages.</p>
+      </div>
+      <div class="card" id="wwd-mobility">
+        <h3>Global Mobility &amp; Relocation</h3>
+        <p>Supporting people and families as they settle into new cultures.</p>
+      </div>
+      <div class="card" id="wwd-business">
+        <h3>International Business</h3>
+        <p>Working confidently with colleagues, clients and partners worldwide.</p>
+      </div>
+      <div class="card" id="wwd-education">
+        <h3>Education &amp; Teaching</h3>
+        <p>For educators working in multicultural classrooms and programs.</p>
+      </div>
+      <div class="card" id="wwd-leadership">
+        <h3>Leadership &amp; Teams</h3>
+        <p>Helping leaders bring out the best in culturally diverse teams.</p>
+      </div>
+    </div>
   </section>
 
   <section class="contact" id="contact">
