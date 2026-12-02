@@ -11,8 +11,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23AFC6E8'/%3E%3C/svg%3E">
 <style>
   :root {
-    --blue: #3D5FA8;
-    --blue-dark: #2F4C8C;
+    --blue: #0A5AA8;
+    --blue-dark: #09509A;
+    --grad-blue: linear-gradient(135deg, #033E74, #0A5AA8);
+    --grad-blue-hover: linear-gradient(135deg, #02335F, #09509A);
     --blue-light: #8FA9D6;
     --blue-pale: #DCE6F5;
     --navy: #14243F;
@@ -34,7 +36,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--blue);
+    background: var(--grad-blue);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -112,7 +114,7 @@
   .hero-btn {
     display: inline-block;
     margin-top: 2.4rem;
-    background: var(--blue);
+    background: var(--grad-blue);
     color: #fff;
     text-decoration: none;
     font-weight: 600;
@@ -125,7 +127,7 @@
     box-shadow: 0 4px 18px rgba(13,21,34,0.35);
   }
   .hero-btn:hover {
-    background: var(--blue-dark);
+    background: var(--grad-blue-hover);
     transform: translateY(-2px);
   }
   .credit {
@@ -202,7 +204,7 @@
   .contact-btn {
     display: inline-block;
     margin-top: 1.8rem;
-    background: var(--blue);
+    background: var(--grad-blue);
     color: #fff;
     text-decoration: none;
     font-weight: 600;
@@ -213,7 +215,7 @@
     border-radius: 4px;
     transition: background 0.25s ease;
   }
-  .contact-btn:hover { background: var(--blue-dark); }
+  .contact-btn:hover { background: var(--grad-blue-hover); }
 
   /* ---------- Footer ---------- */
   .footer {
