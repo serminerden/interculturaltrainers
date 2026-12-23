@@ -233,15 +233,25 @@ body.home .hero {
 }
 .card h3 {
   font-family: 'Playfair Display', serif;
-  font-weight: 500;
-  color: var(--blue);
-  font-size: 1.18rem;
-  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+  font-size: 1.4rem;
+  margin-bottom: 0.55rem;
 }
 .card p {
   margin: 0;
   max-width: none;
-  font-size: 0.98rem;
+  font-size: 1.12rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+/* What We Do page: clearer, larger intro */
+.wwd .section p {
+  font-size: 1.28rem;
+  font-weight: 400;
+  color: var(--ink);
 }
 
 /* ---------- Contact ---------- */
