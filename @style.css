@@ -330,12 +330,6 @@ body.home .hero {
   color: rgba(255,255,255,0.85);
   margin-bottom: 0.4rem;
 }
-.footer .link-main {
-  font-size: 0.82rem;
-  color: rgba(255,255,255,0.55);
-  text-decoration: none;
-}
-.footer .link-main:hover { color: #fff; }
 
 /* ---------- Mobile ---------- */
 .menu-toggle { display: none; }
